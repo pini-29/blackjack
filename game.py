@@ -29,9 +29,15 @@ def computer_turn(cards,computer: list):
             return False
 def hand_total(hand):
     total = 0
-    for num in hand:
-        total += num[1]
+    ace = False
+    for card,num in hand:
+        if card == "A":
+            ace = True
+        total += num
+    if total > 21:
+        total -= 10
     return total
+print(hand_total([("10",10),("20",10),("30",30),("A",40)]))
 
 
    
